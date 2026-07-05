@@ -1,0 +1,48 @@
+name: golangci-lint
+repo: golangci/golangci-lint
+default_branch: master
+commands:
+  build:
+    - go
+    - build
+    - ./...
+  test_all:
+    - go
+    - test
+    - -v
+    - -count=1
+    - ./...
+  test_scoped:
+    - go
+    - test
+    - -v
+    - -count=1
+    - "{packages}"
+  vet:
+    - go
+    - vet
+    - ./...
+  fmt:
+    - goimports
+    - -w
+    - "{files}"
+  lint:
+    - golangci-lint
+    - run
+    - --timeout=5m
+    - --config=.golangci.yml
+
+conventions:
+  commit_style: conventional
+  tests: table-driven
+  error_wrapping: fmt.Errorf
+  dependencies: minimal
+  notes_file: CONTRIBUTING.md
+
+scope_gate:
+  max_files: 8
+  max_changed_lines: 300
+  forbid_patterns:
+    - "release/"
+    - "security"
+    - "crypto"

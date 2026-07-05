@@ -1,0 +1,47 @@
+name: cobra
+repo: spf13/cobra
+default_branch: main
+commands:
+  build:
+    - go
+    - build
+    - ./...
+  test_all:
+    - go
+    - test
+    - -v
+    - -count=1
+    - ./...
+  test_scoped:
+    - go
+    - test
+    - -v
+    - -count=1
+    - "{packages}"
+  vet:
+    - go
+    - vet
+    - ./...
+  fmt:
+    - goimports
+    - -w
+    - "{files}"
+  lint:
+    - golangci-lint
+    - run
+    - --timeout=3m
+
+conventions:
+  commit_style: conventional   # feat:, fix:, docs:, chore:, ...
+  tests: table-driven
+  error_wrapping: fmt.Errorf
+  dependencies: minimal
+  notes_file: CONTRIBUTING.md
+
+scope_gate:
+  max_files: 8
+  max_changed_lines: 250
+  forbid_patterns:
+    - "crypto"
+    - "security"
+    - "release/"

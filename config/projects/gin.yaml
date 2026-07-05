@@ -1,0 +1,48 @@
+name: gin
+repo: gin-gonic/gin
+default_branch: master
+commands:
+  build:
+    - go
+    - build
+    - ./...
+  test_all:
+    - go
+    - test
+    - -v
+    - -race
+    - ./...
+  test_scoped:
+    - go
+    - test
+    - -v
+    - -race
+    - "{packages}"
+  vet:
+    - go
+    - vet
+    - ./...
+  fmt:
+    - goimports
+    - -w
+    - "{files}"
+  lint:
+    - golangci-lint
+    - run
+    - --timeout=3m
+
+conventions:
+  commit_style: freeform       # gin does not enforce conventional commits
+  tests: table-driven
+  error_wrapping: fmt.Errorf   # uses %w
+  dependencies: minimal        # avoid new transitive deps
+  notes_file: ""
+
+scope_gate:
+  max_files: 8
+  max_changed_lines: 250
+  forbid_patterns:
+    - "crypto"
+    - "security"
+    - "tls"
+    - "auth"

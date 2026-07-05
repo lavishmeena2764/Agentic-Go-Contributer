@@ -1,0 +1,15 @@
+llm:
+  provider: gemini         # gemini | anthropic | openai | local
+  model: gemini-2.5-pro    # reasoning-heavy phases (plan / edit)
+  fast_model: gemini-2.5-flash  # cheaper phases (localization)
+  temperature: 0.0
+
+budgets:
+  max_iters: 15             # edit ⇄ validate iterations
+  wall_clock_seconds: 1200 # 20 min hard cap
+
+retrieval:
+  use_embeddings: false    # enable only for hard-to-localize issues
+
+sandbox:
+  use_docker: false        # true = run Go tools inside Docker
